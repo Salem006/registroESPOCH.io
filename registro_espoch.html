@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ESPOCH — Cuidemos el Planeta</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --verde-profundo: #1a3d2b;
+    --verde-medio: #2d6a4f;
+    --verde-claro: #52b788;
+    --verde-menta: #95d5b2;
+    --crema: #f8f4e9;
+    --tierra: #c8a165;
+    --blanco: #ffffff;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--verde-profundo);
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+  }
+
+  /* Fondo orgánico animado */
+  .bg-layer {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 10% 20%, rgba(82,183,136,0.18) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 80% at 90% 80%, rgba(45,106,79,0.25) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 40% at 50% 50%, rgba(26,61,43,0.8) 0%, transparent 100%);
+  }
+
+  /* Hojas decorativas SVG flotantes */
+  .leaf {
+    position: fixed;
+    opacity: 0.07;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .leaf-1 { top: -5%; left: -5%; width: 380px; animation: float1 12s ease-in-out infinite; }
+  .leaf-2 { bottom: -8%; right: -6%; width: 420px; animation: float2 14s ease-in-out infinite; }
+  .leaf-3 { top: 40%; left: -3%; width: 200px; animation: float1 9s ease-in-out infinite reverse; }
+  .leaf-4 { top: 10%; right: -2%; width: 250px; animation: float2 11s ease-in-out infinite reverse; }
+
+  @keyframes float1 {
+    0%,100% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-20px) rotate(5deg); }
+  }
+  @keyframes float2 {
+    0%,100% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(15px) rotate(-4deg); }
+  }
+
+  /* Contenedor principal */
+  .wrapper {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+  }
+
+  .card {
+    background: rgba(248,244,233,0.97);
+    border-radius: 32px;
+    max-width: 640px;
+    width: 100%;
+    overflow: hidden;
+    box-shadow:
+      0 0 0 1px rgba(82,183,136,0.3),
+      0 40px 80px rgba(0,0,0,0.4),
+      0 0 80px rgba(82,183,136,0.08);
+    animation: slideUp 0.8s cubic-bezier(0.16,1,0.3,1) both;
+  }
+
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Header */
+  .card-header {
+    background: linear-gradient(135deg, var(--verde-profundo) 0%, var(--verde-medio) 100%);
+    padding: 42px 40px 36px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .card-header::before {
+    content: '';
+    position: absolute;
+    top: -40%;
+    right: -10%;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(82,183,136,0.2) 0%, transparent 70%);
+  }
+
+  .event-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(82,183,136,0.2);
+    border: 1px solid rgba(149,213,178,0.4);
+    color: var(--verde-menta);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    border-radius: 100px;
+    margin-bottom: 20px;
+  }
+
+  .espoch-logo-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 13px;
+    color: var(--verde-menta);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    opacity: 0.8;
+  }
+
+  .event-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    font-weight: 900;
+    color: var(--crema);
+    line-height: 1.2;
+    position: relative;
+  }
+
+  .event-title span {
+    color: var(--verde-menta);
+  }
+
+  .title-decoration {
+    width: 60px;
+    height: 3px;
+    background: linear-gradient(90deg, var(--verde-claro), transparent);
+    border-radius: 2px;
+    margin-top: 16px;
+  }
+
+  /* Icono hoja en header */
+  .header-icon {
+    position: absolute;
+    bottom: 20px;
+    right: 36px;
+    opacity: 0.15;
+  }
+
+  /* Formulario */
+  .card-body {
+    padding: 40px 40px 36px;
+  }
+
+  .form-intro {
+    font-size: 14px;
+    color: #5a6b5e;
+    margin-bottom: 28px;
+    line-height: 1.6;
+  }
+
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .form-group.full { grid-column: 1 / -1; }
+
+  label {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--verde-medio);
+  }
+
+  input, select, textarea {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    color: var(--verde-profundo);
+    background: rgba(26,61,43,0.04);
+    border: 1.5px solid rgba(45,106,79,0.2);
+    border-radius: 12px;
+    padding: 11px 14px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+    width: 100%;
+  }
+
+  input:focus, select:focus, textarea:focus {
+    border-color: var(--verde-claro);
+    background: rgba(82,183,136,0.06);
+    box-shadow: 0 0 0 3px rgba(82,183,136,0.12);
+  }
+
+  select { cursor: pointer; appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%232d6a4f' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; padding-right: 36px; }
+
+  textarea { resize: vertical; min-height: 80px; }
+
+  /* Botón */
+  .btn-submit {
+    width: 100%;
+    margin-top: 24px;
+    padding: 16px;
+    background: linear-gradient(135deg, var(--verde-medio) 0%, var(--verde-profundo) 100%);
+    color: var(--crema);
+    border: none;
+    border-radius: 14px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.2s;
+    box-shadow: 0 6px 20px rgba(26,61,43,0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .btn-submit:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 28px rgba(26,61,43,0.4);
+  }
+
+  .btn-submit:active { transform: translateY(0); }
+
+  /* Pantalla de éxito */
+  .success-screen {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 40px;
+    text-align: center;
+    min-height: 480px;
+  }
+
+  .success-icon {
+    width: 90px;
+    height: 90px;
+    background: linear-gradient(135deg, var(--verde-claro), var(--verde-medio));
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 28px;
+    animation: popIn 0.5s cubic-bezier(0.34,1.56,0.64,1) both;
+    box-shadow: 0 12px 32px rgba(82,183,136,0.35);
+  }
+
+  @keyframes popIn {
+    from { transform: scale(0); opacity: 0; }
+    to   { transform: scale(1); opacity: 1; }
+  }
+
+  .success-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--verde-profundo);
+    margin-bottom: 8px;
+  }
+
+  .success-subtitle {
+    font-size: 13px;
+    color: #7a9a82;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 36px;
+  }
+
+  .quote-box {
+    background: linear-gradient(135deg, var(--verde-profundo) 0%, var(--verde-medio) 100%);
+    border-radius: 20px;
+    padding: 32px 28px;
+    position: relative;
+    overflow: hidden;
+    animation: fadeUp 0.6s 0.3s cubic-bezier(0.16,1,0.3,1) both;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .quote-box::before {
+    content: '"';
+    position: absolute;
+    top: -20px;
+    left: 20px;
+    font-family: 'Playfair Display', serif;
+    font-size: 120px;
+    color: rgba(149,213,178,0.15);
+    line-height: 1;
+  }
+
+  .quote-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    color: var(--crema);
+    line-height: 1.6;
+    position: relative;
+    z-index: 1;
+    margin-bottom: 14px;
+  }
+
+  .quote-author {
+    font-size: 12px;
+    color: var(--verde-menta);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    position: relative;
+    z-index: 1;
+  }
+
+  .leaf-deco {
+    position: absolute;
+    bottom: -10px;
+    right: -10px;
+    opacity: 0.12;
+  }
+
+  /* Footer */
+  .card-footer {
+    padding: 16px 40px 28px;
+    text-align: center;
+  }
+
+  .footer-text {
+    font-size: 11px;
+    color: #aab8ac;
+    letter-spacing: 0.5px;
+  }
+
+  .footer-text strong {
+    color: var(--verde-claro);
+  }
+
+  @media (max-width: 520px) {
+    .card-header { padding: 32px 24px 28px; }
+    .card-body { padding: 28px 24px; }
+    .form-grid { grid-template-columns: 1fr; }
+    .event-title { font-size: 26px; }
+    .card-footer { padding: 12px 24px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Hojas flotantes de fondo -->
+<div class="bg-layer"></div>
+<svg class="leaf leaf-1" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M10 190 C10 190 30 80 100 40 C170 0 195 10 195 10 C195 10 185 35 160 70 C130 110 60 150 10 190Z" fill="#95d5b2"/>
+  <path d="M10 190 C80 140 130 90 195 10" stroke="#52b788" stroke-width="2"/>
+</svg>
+<svg class="leaf leaf-2" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M190 10 C190 10 170 120 100 160 C30 200 5 190 5 190 C5 190 15 165 40 130 C70 90 140 50 190 10Z" fill="#95d5b2"/>
+  <path d="M190 10 C120 60 70 110 5 190" stroke="#52b788" stroke-width="2"/>
+</svg>
+<svg class="leaf leaf-3" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M5 115 C5 115 20 50 60 25 C100 0 118 5 118 5 C118 5 110 22 90 45 C65 72 30 90 5 115Z" fill="#95d5b2"/>
+</svg>
+<svg class="leaf leaf-4" viewBox="0 0 150 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M145 5 C145 5 125 75 75 110 C25 145 5 140 5 140 C5 140 15 120 35 95 C60 65 110 35 145 5Z" fill="#95d5b2"/>
+</svg>
+
+<div class="wrapper">
+  <div class="card">
+
+    <!-- Header -->
+    <div class="card-header">
+      <div class="espoch-logo-text">ESPOCH · Escuela Superior Politécnica de Chimborazo</div>
+      <div class="event-badge">
+        <svg width="10" height="10" viewBox="0 0 10 10" fill="currentColor"><circle cx="5" cy="5" r="5"/></svg>
+        Registro de Asistencia
+      </div>
+      <h1 class="event-title">Cuidemos el Planeta<br><span>y Seamos Responsables</span></h1>
+      <div class="title-decoration"></div>
+
+      <!-- Icono hoja decorativo -->
+      <div class="header-icon">
+        <svg width="100" height="100" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M5 95 C5 95 15 40 50 20 C85 0 97 5 97 5 C97 5 92 18 80 35 C65 56 30 75 5 95Z" fill="#ffffff"/>
+          <path d="M5 95 C42 70 65 45 97 5" stroke="#95d5b2" stroke-width="2"/>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Formulario -->
+    <div class="card-body" id="formSection">
+      <p class="form-intro">
+        Completa tus datos para registrar tu asistencia. Tu compromiso con el planeta importa 🌿
+      </p>
+
+      <div class="form-grid">
+        <div class="form-group full">
+          <label>Nombres y Apellidos</label>
+          <input type="text" id="nombres" placeholder="Ingresa tu nombre completo" required>
+        </div>
+
+        <div class="form-group">
+          <label>Cédula de Identidad</label>
+          <input type="text" id="cedula" placeholder="0000000000" maxlength="10">
+        </div>
+
+        <div class="form-group">
+          <label>Fecha</label>
+          <input type="date" id="fecha">
+        </div>
+
+        <div class="form-group full">
+          <label>Lugar de Procedencia</label>
+          <input type="text" id="procedencia" placeholder="Ciudad / Provincia">
+        </div>
+
+        <div class="form-group full">
+          <label>Facultad</label>
+          <select id="facultad">
+            <option value="">Selecciona tu facultad</option>
+            <option>Facultad de Ciencias</option>
+            <option>Facultad de Ciencias Pecuarias</option>
+            <option>Facultad de Informática y Electrónica</option>
+            <option>Facultad de Ingeniería Civil y Mecánica</option>
+            <option>Facultad de Ingeniería Química</option>
+            <option>Facultad de Mecánica</option>
+            <option>Facultad de Recursos Naturales</option>
+            <option>Facultad de Salud Pública</option>
+            <option>Otra / Invitado externo</option>
+          </select>
+        </div>
+
+        <div class="form-group full">
+          <label>Razón de Asistencia</label>
+          <textarea id="razon" placeholder="¿Por qué asistes a este evento?"></textarea>
+        </div>
+      </div>
+
+      <button class="btn-submit" onclick="registrar()">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 0 1 10 10 10 10 0 0 1-10 10A10 10 0 0 1 2 12 10 10 0 0 1 12 2z"/><path d="M12 6v6l4 2"/></svg>
+        Registrarme al Evento
+      </button>
+    </div>
+
+    <!-- Pantalla de éxito -->
+    <div class="success-screen" id="successSection">
+      <div class="success-icon">
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#f8f4e9" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+      </div>
+      <div class="success-name" id="successName">¡Gracias!</div>
+      <div class="success-subtitle">Registro exitoso · ESPOCH 2025</div>
+
+      <div class="quote-box">
+        <p class="quote-text" id="quoteText"></p>
+        <p class="quote-author" id="quoteAuthor"></p>
+        <svg class="leaf-deco" width="100" height="100" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M5 95 C5 95 15 40 50 20 C85 0 97 5 97 5 C97 5 92 18 80 35 C65 56 30 75 5 95Z" fill="#95d5b2"/>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="card-footer">
+      <p class="footer-text">Evento organizado por <strong>ESPOCH</strong> · Por un planeta más verde 🌱</p>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  // Poner fecha de hoy por defecto
+  document.getElementById('fecha').valueAsDate = new Date();
+
+  const frases = [
+    { text: "La Tierra no es una herencia de nuestros padres, es un préstamo de nuestros hijos.", author: "Proverbio Indígena" },
+    { text: "No heredamos la Tierra de nuestros antepasados, la tomamos prestada de nuestros hijos.", author: "Antoine de Saint-Exupéry" },
+    { text: "El medioambiente es donde todos nos encontramos, donde todos tenemos un interés mutuo.", author: "Lady Bird Johnson" },
+    { text: "Actúa como si lo que haces marcara la diferencia. Lo marca.", author: "William James" },
+    { text: "La naturaleza no necesita de las personas, las personas necesitan de la naturaleza.", author: "Harrison Ford" },
+    { text: "El mayor peligro para nuestro planeta es la creencia de que alguien más lo salvará.", author: "Robert Swan" },
+    { text: "Cuida la Tierra. No tenemos otro lugar adonde ir.", author: "Edgar Mitchell" },
+    { text: "Somos la primera generación en sentir el impacto del cambio climático y la última que puede hacer algo al respecto.", author: "Barack Obama" },
+  ];
+
+  function registrar() {
+    const nombre = document.getElementById('nombres').value.trim();
+    const cedula = document.getElementById('cedula').value.trim();
+    const facultad = document.getElementById('facultad').value;
+
+    if (!nombre || !cedula || !facultad) {
+      // Shake en campos vacíos
+      ['nombres','cedula','facultad'].forEach(id => {
+        const el = document.getElementById(id);
+        if (!el.value.trim()) {
+          el.style.borderColor = '#e05c5c';
+          el.style.animation = 'shake 0.3s ease';
+          setTimeout(() => { el.style.animation = ''; el.style.borderColor = ''; }, 400);
+        }
+      });
+      return;
+    }
+
+    // Elegir frase aleatoria
+    const frase = frases[Math.floor(Math.random() * frases.length)];
+    document.getElementById('quoteText').textContent = frase.text;
+    document.getElementById('quoteAuthor').textContent = '— ' + frase.author;
+    document.getElementById('successName').textContent = '¡Gracias, ' + nombre.split(' ')[0] + '!';
+
+    // Mostrar pantalla de éxito
+    document.getElementById('formSection').style.display = 'none';
+    const success = document.getElementById('successSection');
+    success.style.display = 'flex';
+  }
+
+  // Animación shake para errores
+  const style = document.createElement('style');
+  style.textContent = `
+    @keyframes shake {
+      0%,100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
+    }
+  `;
+  document.head.appendChild(style);
+</script>
+</body>
+</html>
